@@ -12,27 +12,6 @@ import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
 
-class L(val name: String, val room: String)
-
-private const val T = "Tarzian Family"
-private const val B = "Barsamian Family"
-private const val H = "Hall"
-private val START = intArrayOf(540, 640, 750, 850)   // 09:00 10:40 12:30 14:10
-private val END = intArrayOf(630, 730, 840, 895)     // 10:30 12:10 14:00 14:55
-
-// 1=Пн ... 5=Пт ; 4 слота в день (null = нет урока)
-private val WEEK: Map<Int, List<L?>> = mapOf(
-    1 to listOf(L("Python", T), L("Операционные системы", H), L("Математика", B), L("Биология", H)),
-    2 to listOf(L("Спорт", "Outside"), L("Английский", B), L("Армянский язык", "Kyurtyan"), L("География", "Cafeteria")),
-    3 to listOf(L("Intro to CS", B), L("Python", T), L("Социальные науки", "Cafeteria"), null),
-    4 to listOf(L("Веб-разработка", T), L("Intro to CS", T), L("Математика", B), null),
-    5 to listOf(L("Физика", T), L("Английский", H), L("Веб-разработка", "Cafeteria"), L("Химия", H)),
-)
-private val DAYS = arrayOf("Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб")
-
-private fun t(m: Int) = "%02d:%02d".format(m / 60, m % 60)
-private fun wdOf(c: Calendar) = when (val d = c.get(Calendar.DAY_OF_WEEK)) { in Calendar.MONDAY..Calendar.FRIDAY -> d - 1; else -> 0 }
-
 private class St(val label: String, val name: String, val room: String, val time: String,
                  val note: String, val cur: Int, val today: List<L?>)
 
