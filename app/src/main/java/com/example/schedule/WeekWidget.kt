@@ -11,6 +11,7 @@ class WeekWidget : AppWidgetProvider() {
         val counts = all.groupingBy { it.name }.eachCount().entries
             .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
         val rv = RemoteViews(ctx.packageName, R.layout.week)
+        rv.removeAllViews(R.id.list)
         rv.setTextViewText(R.id.tvSub, "${all.size} уроков · ${counts.size} предметов")
         counts.forEach { (name, n) ->
             val r = RemoteViews(ctx.packageName, R.layout.week_row)

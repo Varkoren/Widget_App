@@ -67,6 +67,7 @@ class ScheduleWidget : AppWidgetProvider() {
 
     private fun view(ctx: Context, s: St, level: Int): RemoteViews {
         val rv = RemoteViews(ctx.packageName, R.layout.widget)
+        rv.removeAllViews(R.id.list)
         rv.setTextViewText(R.id.tvLabel, s.label)
         rv.setTextViewText(R.id.tvName, s.name)
         rv.setTextViewText(R.id.tvRoom, if (s.room.isEmpty()) "" else "Кабинет: ${s.room}")

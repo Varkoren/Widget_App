@@ -44,8 +44,9 @@ class DayWidget : AppWidgetProvider() {
         val isToday = d == todayWd()
         val lessons = WEEK[d] ?: emptyList()
         val rv = RemoteViews(ctx.packageName, R.layout.day)
+        rv.removeAllViews(R.id.list)
         rv.setTextViewText(R.id.tvTitle, FULL[d])
-        rv.setTextViewText(R.id.tvSub, "Уроков: ${lessons.count { it != null }}" + if (isToday) " · сегодня" else " · нажмите на день, чтобы вернуться к сегодня")
+        rv.setTextViewText(R.id.tvSub, "Уроков: ${lessons.count { it != null }}" + if (isToday) " · сегодня" else "")
         lessons.forEachIndexed { i, l ->
             if (l == null) return@forEachIndexed
             val col = when {
